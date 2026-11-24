@@ -93,5 +93,8 @@ public class ServicoPrestado {
                 "\n Valor cobrado: " + valorCobrado +
                 "\n Pet associado: " + pet;
     }
+
+    public void set() {
+    }
 }
 

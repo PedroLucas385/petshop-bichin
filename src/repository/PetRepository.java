@@ -2,6 +2,7 @@
 package repository;
 
 import model.Cliente;
+import model.Especie;
 import model.Pet;
 import java.util.ArrayList;
 
@@ -43,7 +44,7 @@ public class PetRepository {
 
                 int id = Integer.parseInt(partes[0].trim());
                 String nome = partes[1].trim();
-                String especie = partes[2].trim();
+                Especie especie = Especie.valueOf(partes[2].trim().toUpperCase()) ;
                 String raca = partes[3].trim();
                 java.time.LocalDate dataNasc = java.time.LocalDate.parse(partes[4].trim(), formato);
                 int idCliente = Integer.parseInt(partes[5].trim());

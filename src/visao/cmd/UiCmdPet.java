@@ -4,6 +4,7 @@ package visao.cmd;
 import controller.ClienteController;
 import controller.PetController;
 import model.Cliente;
+import model.Especie;
 import model.Pet;
 
 import java.time.format.DateTimeFormatter;
@@ -72,8 +73,7 @@ public class UiCmdPet {
         System.out.println("Digite o nome do pet: ");
         String nome = teclado.nextLine();
 
-        System.out.println("Digite o nome de sua espécie: ");
-        String especie = teclado.nextLine();
+        Especie especie = letEspecie();
 
         System.out.println("Digite a raça: ");
         String raca = teclado.nextLine();
@@ -117,8 +117,7 @@ public class UiCmdPet {
             System.out.println("Digite o novo nome: ");
             String novoNome = teclado.nextLine();
 
-            System.out.println("Digite a nova espécie:  ");
-            String novaEsp = teclado.nextLine();
+            Especie Novaesp = letEspecie();
 
             System.out.println("Digite a nova raça: ");
             String novaRaca = teclado.nextLine();
@@ -132,7 +131,7 @@ public class UiCmdPet {
             int novoIdDono = teclado.nextInt();
 
             pet.setNome(novoNome);
-            pet.setEspecie(novaEsp);
+            pet.setEspecie(Novaesp);
             pet.setRaca(novaRaca);
             Cliente novoDono = this.controllerCliente.buscar(novoIdDono);
             pet.setCliente(novoDono);
@@ -170,5 +169,23 @@ public class UiCmdPet {
         } else {
             System.out.println("Pet não foi possível de ser removido(ID ausente)");
         }
+    }
+
+    private Especie letEspecie() {
+        Especie especie = null;
+        while (especie == null) {
+            try {
+                System.out.println("Espécies disponíveis: : ");
+                for (Especie esp : Especie.values()) {
+                    System.out.println("-" + esp);
+                }
+                System.out.println("Digite a espécie:");
+                String especieStr = teclado.nextLine();
+                especie = Especie.valueOf(especieStr.trim().toUpperCase());
+            } catch (IllegalArgumentException e) {
+                System.out.println("Espécie não válida! digite alguma das opções disponíveis.");
+            }
+        }
+        return especie;
     }
 }

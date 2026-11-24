@@ -8,6 +8,7 @@ import model.ServicoPrestado;
 import repository.PetRepository;
 import repository.ServicoPrestadoRepository;
 import repository.ServicoRepository;
+import service.ServicoPrestadoService;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -15,52 +16,57 @@ import java.util.ArrayList;
 public class ServicoPrestadoController {
     private PetRepository repositoryPet;
     private ServicoRepository repositoryServico;
-    private ServicoPrestadoRepository repository;
+    private ServicoPrestadoService service;
 
     // Construtor que recebe os repositorios por injecao de dependencia
-    public ServicoPrestadoController(ServicoPrestadoRepository repository, PetRepository repositoryPet, ServicoRepository repositoryServico) {
-        this.repository = repository;
+    public ServicoPrestadoController(ServicoPrestadoService service, PetRepository repositoryPet, ServicoRepository repositoryServico) {
+        this.service = service;
         this.repositoryPet = repositoryPet;
         this.repositoryServico = repositoryServico;
     }
 
     public double maiorValorPorCliente(Cliente cliente) {
-        return repository.maiorValorPorCliente(cliente);
+        return service.maiorValorPorCliente(cliente);
     }
 
     public boolean remover(int id) {
-        return repository.remover(id);
+        return service.remover(id);
     }
 
     public ServicoPrestado buscar(int id) {
-        return repository.buscarPorId(id);
+        return service.buscarPorID(id);
     }
 
     public ArrayList<Pet> buscarBichosPorNomeDono(String nome) {
-        return repository.buscarBichosPorNomeDono(nome);
+        return service.buscarBichosPorNomeDono(nome);
     }
 
     public ArrayList<ServicoPrestado> buscarPorPeriodo(LocalDate inicio, LocalDate fim) {
-        return repository.buscarPorPeriodo(inicio, fim);
+        return service.buscarPorPeriodo(inicio, fim);
     }
 
-    public void adicionar(int id, int idPet, int idServico, double valor, LocalDate data) {
+    public boolean adicionar(int id, int idPet, int idServico, double valor, LocalDate data) {
         Pet pet = this.repositoryPet.buscarPorId(idPet);
         Servico servico = this.repositoryServico.buscarPorId(idServico);
 
         if (pet != null && servico != null) {
             ServicoPrestado sp = new ServicoPrestado(id, pet, servico, valor, data);
-            this.repository.adicionar(sp);
+            return this.service.adicionar(sp);
         } else {
             System.out.println("Erro: Pet ou Serviço não encontrado.");
+            return false;
         }
     }
 
+    public boolean alterar(int id, ServicoPrestado sp) {
+        return this.service.alterar(id, sp);
+    }
+
     public ArrayList<ServicoPrestado> buscarPorCliente(Cliente cliente) {
-        return repository.buscarPorCliente(cliente);
+        return service.buscarPorCliente(cliente);
     }
 
     public ArrayList<ServicoPrestado> listar() {
-        return repository.listar();
+        return service.listar();
     }
 }

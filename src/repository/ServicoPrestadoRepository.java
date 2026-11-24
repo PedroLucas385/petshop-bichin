@@ -127,4 +127,17 @@ public class ServicoPrestadoRepository {
     public void adicionar(ServicoPrestado sp) {
         servicoPrestado.add(sp);
     }
+
+    public boolean alterar(int id, ServicoPrestado Novosp) {
+        for (ServicoPrestado sp : this.servicoPrestado) {
+            if (sp.getId() == id) {
+                sp.setPet(Novosp.getPet());
+                sp.setServico(Novosp.getServico());
+                sp.setvalorCobrado(Novosp.getvalorCobrado());
+                sp.setData(Novosp.getData());
+                return true;
+            }
+        }
+        return false;
+    }
 }

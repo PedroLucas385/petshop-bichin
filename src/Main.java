@@ -6,17 +6,19 @@ import repository.ClienteRepository;
 import repository.PetRepository;
 import repository.ServicoPrestadoRepository;
 import repository.ServicoRepository;
+import service.ServicoPrestadoService;
 import visao.cmd.*;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        // 1. Repositorios
+        // 1. Repositorios e camada service
         ClienteRepository clienteRepository = new ClienteRepository();
         ServicoRepository servicoRepository = new ServicoRepository();
         PetRepository petRepository = new PetRepository();
         ServicoPrestadoRepository servicoPrestadoRepository = new ServicoPrestadoRepository();
+        ServicoPrestadoService servicoPrestadoService = new ServicoPrestadoService(servicoPrestadoRepository);
 
         // 2. Carga inicial dos arquivos
         clienteRepository.carregarDados("dados/clientes.txt");
@@ -28,13 +30,13 @@ public class Main {
         ClienteController clienteController = new ClienteController(clienteRepository);
         ServicoController servicoController = new ServicoController(servicoRepository);
         PetController petController = new PetController(petRepository, clienteRepository);
-        ServicoPrestadoController servicoPrestadoController = new ServicoPrestadoController(servicoPrestadoRepository, petRepository, servicoRepository);
+        ServicoPrestadoController servicoPrestadoController = new ServicoPrestadoController(servicoPrestadoService, petRepository, servicoRepository);
 
         // 4. Telas (Views)
         UiCmdCliente uiCmdCliente = new UiCmdCliente(clienteController);
         UiCmdServico uiCmdServico = new UiCmdServico(servicoController);
         UiCmdPet uiCmdPet = new UiCmdPet(petController, clienteController);
-        UiCmdServicoPrestado menuServicoPrestado = new UiCmdServicoPrestado(servicoPrestadoController, clienteController);
+        UiCmdServicoPrestado menuServicoPrestado = new UiCmdServicoPrestado(servicoPrestadoController, clienteController, servicoController);
 
         // 5. Menu Principal
         UICmd UICmd = new UICmd(

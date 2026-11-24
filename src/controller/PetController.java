@@ -4,6 +4,7 @@
 package controller;
 
 import model.Cliente;
+import model.Especie;
 import model.Pet;
 import repository.ClienteRepository;
 import repository.PetRepository;
@@ -29,7 +30,7 @@ public class PetController {
         return repository.remover(id);
     }
 
-    public void adicionar(int id, String nome, String especie, String raca, LocalDate nascimento, int idCliente){
+    public void adicionar(int id, String nome, Especie especie, String raca, LocalDate nascimento, int idCliente){
         Cliente cliente = this.repositoryCliente.buscarPorId(idCliente);
         if (cliente != null) {
             Pet pet = new Pet(id, nome, especie, raca, nascimento, cliente);

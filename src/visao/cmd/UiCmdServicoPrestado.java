@@ -2,6 +2,7 @@
 package visao.cmd;
 
 import controller.ClienteController;
+import controller.ServicoController;
 import controller.ServicoPrestadoController;
 import model.Cliente;
 import model.Pet;
@@ -16,11 +17,14 @@ public class UiCmdServicoPrestado {
     private Scanner teclado;
     private ClienteController controllerCliente;
     private ServicoPrestadoController controller;
+    private ServicoController servicoController;
 
-    public UiCmdServicoPrestado(ServicoPrestadoController controller, ClienteController controllerCliente) {
+    public UiCmdServicoPrestado(ServicoPrestadoController controller, ClienteController controllerCliente,
+                                ServicoController servicoController) {
         this.teclado = new Scanner(System.in);
         this.controller = controller;
         this.controllerCliente = controllerCliente;
+        this.servicoController = servicoController;
     }
 
     public void iniciar() {
