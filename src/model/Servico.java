@@ -40,17 +40,20 @@ public abstract class Servico {
         this.valor = valor;
     }
 
+    // Compara este serviço com outro objeto verificando igualdade dos atributos
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Servico servico)) return false;
         return id == servico.id && Double.compare(valor, servico.valor) == 0 && Objects.equals(descricao, servico.descricao);
     }
 
+    // Gera o código hash do serviço com base em seus atributos
     @Override
     public int hashCode() {
         return Objects.hash(descricao, id, valor);
     }
 
+    // Retorna uma representação textual formatada dos dados do serviço
     @Override
     public String toString() {
         return "ID do serviço: " + id + "\n" +
@@ -58,6 +61,7 @@ public abstract class Servico {
                 "Valor do serviço: " + valor + "\n";
     }
 
+    // Calcula e retorna o valor final do serviço conforme sua especialização
     public abstract double valorFinalDoServico();
 
 }

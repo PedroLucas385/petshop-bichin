@@ -6,10 +6,12 @@ import controller.ServicoController;
 import controller.ServicoPrestadoController;
 import model.Cliente;
 import model.Pet;
+import model.Servico;
 import model.ServicoPrestado;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -27,6 +29,7 @@ public class UiCmdServicoPrestado {
         this.servicoController = servicoController;
     }
 
+    // Exibe o menu de gerenciamento de serviços prestados e processa a opção escolhida
     public void iniciar() {
         int opcao = -1;
 
@@ -40,6 +43,7 @@ public class UiCmdServicoPrestado {
             System.out.println("6 - Animais do dono");
             System.out.println("7 - Serviços do cliente");
             System.out.println("8 - Maior valor gasto por cliente");
+            System.out.println("9 - Alterar atendimento");
             System.out.println("0 - Sair para o Menu");
             System.out.println("Escolha uma opção: ");
             opcao = teclado.nextInt();
@@ -69,6 +73,9 @@ public class UiCmdServicoPrestado {
                 case 8:
                     maiorValor();
                     break;
+                case 9:
+                    alterar();
+                    break;
                 case 0:
                     System.out.println("Voltando ao menu principal!");
                     break;
@@ -78,6 +85,7 @@ public class UiCmdServicoPrestado {
         } while (opcao != 0);
     }
 
+    // Lê os dados do atendimento pelo console e solicita o cadastro ao controller
     private void adicionar() {
         System.out.println("=== ADIÇÃO DE SERVIÇO PRESTADO ===");
 
@@ -93,18 +101,54 @@ public class UiCmdServicoPrestado {
         int idServico = teclado.nextInt();
         teclado.nextLine();
 
+        Servico servico = this.servicoController.buscar(idServico);
+        if (servico != null) {
+            System.out.println("Serviço selecionado: " + servico.getDescricao());
+            System.out.println("Valor final do serviço: R$ " + servico.valorFinalDoServico());
+        } else {
+            System.out.println("Serviço não encontrado!");
+            return;
+        }
+
         System.out.println("Digite o valor cobrado: ");
         double valor = teclado.nextDouble();
         teclado.nextLine();
 
-        System.out.println("Digite a data do atendimento (AAAA-MM-DD): ");
-        String dataStr = teclado.nextLine();
-        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        LocalDate data = LocalDate.parse(dataStr, formato);
-        this.controller.adicionar(id, idPet, idServico, valor, data);
-        System.out.println("Serviço prestado cadastrado com sucesso!");
+        LocalDate data = lerData("Digite a data do atendimento (dd/MM/yyyy): ");
+        if (this.controller.adicionar(id, idPet, idServico, valor, data)) {
+            System.out.println("Serviço prestado cadastrado com sucesso!");
+        }
     }
 
+    // Solicita o ID e atualiza valor cobrado e data de um atendimento existente
+    private void alterar() {
+        System.out.println("=== ALTERAR SERVIÇO PRESTADO ===");
+        System.out.println("Digite o ID do atendimento a ser alterado: ");
+        int id = teclado.nextInt();
+        teclado.nextLine();
+
+        ServicoPrestado sp = this.controller.buscar(id);
+        if (sp != null) {
+            System.out.println("Os dados do atendimento são: " + sp);
+
+            System.out.println("Digite o novo valor cobrado: ");
+            double novoValor = teclado.nextDouble();
+            teclado.nextLine();
+
+            LocalDate novaData = lerData("Digite a nova data do atendimento (dd/MM/yyyy): ");
+
+            ServicoPrestado novoSp = new ServicoPrestado(sp.getId(), sp.getPet(), sp.getServico(), novoValor, novaData);
+            if (this.controller.alterar(id, novoSp)) {
+                System.out.println("Atendimento alterado com sucesso!");
+            } else {
+                System.out.println("Erro: Não foi possível alterar (verifique data no passado ou valor negativo).");
+            }
+        } else {
+            System.out.println("Atendimento não encontrado!");
+        }
+    }
+
+    // Exibe todos os serviços prestados cadastrados no sistema
     private void listar() {
         System.out.println("=== LISTA DE SERVIÇOS PRESTADOS ===");
         ArrayList<ServicoPrestado> lista = this.controller.listar();
@@ -117,6 +161,7 @@ public class UiCmdServicoPrestado {
         }
     }
 
+    // Solicita o ID e exibe os dados do atendimento encontrado
     private void buscar() {
         System.out.println("=== BUSCAR SERVIÇO PRESTADO ===");
         System.out.println("Digite o ID do serviço prestado: ");
@@ -131,6 +176,7 @@ public class UiCmdServicoPrestado {
         }
     }
 
+    // Solicita o ID e remove o atendimento correspondente
     private void apagar() {
         System.out.println("=== REMOVER SERVIÇO PRESTADO ===");
         System.out.println("Digite o ID do atendimento a ser removido: ");
@@ -150,15 +196,8 @@ public class UiCmdServicoPrestado {
     private void servicosPorPeriodo() {
         System.out.println("=== SERVIÇOS POR PERÍODO ===");
 
-        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-
-        System.out.print("Digite a data inicial (dd/MM/yyyy): ");
-        String inicioStr = teclado.nextLine();
-        LocalDate inicio = LocalDate.parse(inicioStr, formato);
-
-        System.out.print("Digite a data final (dd/MM/yyyy): ");
-        String fimStr = teclado.nextLine();
-        LocalDate fim = LocalDate.parse(fimStr, formato);
+        LocalDate inicio = lerData("Digite a data inicial (dd/MM/yyyy): ");
+        LocalDate fim = lerData("Digite a data final (dd/MM/yyyy): ");
 
         ArrayList<ServicoPrestado> lista = this.controller.buscarPorPeriodo(inicio, fim);
         if (lista.isEmpty()) {
@@ -222,5 +261,21 @@ public class UiCmdServicoPrestado {
         } else {
             System.out.println("Cliente não encontrado.");
         }
+    }
+
+    // Lê e valida uma data no formato dd/MM/yyyy repetindo em caso de erro
+    private LocalDate lerData(String mensagem) {
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        LocalDate data = null;
+        while (data == null) {
+            try {
+                System.out.println(mensagem);
+                String dataStr = teclado.nextLine();
+                data = LocalDate.parse(dataStr, formato);
+            } catch (DateTimeParseException e) {
+                System.out.println("Data inválida! Use o formato dd/MM/yyyy.");
+            }
+        }
+        return data;
     }
 }

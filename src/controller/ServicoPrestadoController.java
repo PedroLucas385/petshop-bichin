@@ -25,26 +25,32 @@ public class ServicoPrestadoController {
         this.repositoryServico = repositoryServico;
     }
 
+    // Retorna o maior valor cobrado em atendimentos de um cliente
     public double maiorValorPorCliente(Cliente cliente) {
         return service.maiorValorPorCliente(cliente);
     }
 
+    // Remove um serviço prestado pelo ID
     public boolean remover(int id) {
         return service.remover(id);
     }
 
+    // Busca e retorna um serviço prestado pelo ID
     public ServicoPrestado buscar(int id) {
         return service.buscarPorID(id);
     }
 
+    // Busca os pets atendidos a partir do nome do dono
     public ArrayList<Pet> buscarBichosPorNomeDono(String nome) {
         return service.buscarBichosPorNomeDono(nome);
     }
 
+    // Busca serviços prestados realizados dentro de um período de datas
     public ArrayList<ServicoPrestado> buscarPorPeriodo(LocalDate inicio, LocalDate fim) {
         return service.buscarPorPeriodo(inicio, fim);
     }
 
+    // Registra um novo serviço prestado vinculando pet e serviço existentes
     public boolean adicionar(int id, int idPet, int idServico, double valor, LocalDate data) {
         Pet pet = this.repositoryPet.buscarPorId(idPet);
         Servico servico = this.repositoryServico.buscarPorId(idServico);
@@ -58,14 +64,17 @@ public class ServicoPrestadoController {
         }
     }
 
+    // Altera um serviço prestado existente pelo ID
     public boolean alterar(int id, ServicoPrestado sp) {
         return this.service.alterar(id, sp);
     }
 
+    // Busca o histórico de serviços prestados para um cliente
     public ArrayList<ServicoPrestado> buscarPorCliente(Cliente cliente) {
         return service.buscarPorCliente(cliente);
     }
 
+    // Retorna a lista de todos os serviços prestados
     public ArrayList<ServicoPrestado> listar() {
         return service.listar();
     }

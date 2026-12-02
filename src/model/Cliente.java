@@ -46,17 +46,20 @@ public class Cliente {
         }
     }
 
+    // Compara este cliente com outro objeto verificando igualdade dos atributos
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Cliente cliente)) return false;
         return id == cliente.id && Objects.equals(nome, cliente.nome) && Objects.equals(telefone, cliente.telefone);
     }
 
+    // Gera o código hash do cliente com base em seus atributos
     @Override
     public int hashCode() {
         return Objects.hash(nome, id, telefone);
     }
 
+    // Retorna uma representação textual formatada dos dados do cliente
     @Override
     public String toString(){
         return "ID Cliente: " + id + "\n" +

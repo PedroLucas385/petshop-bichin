@@ -84,17 +84,20 @@ public class Pet {
         }
     }
 
+    // Compara este pet com outro objeto verificando igualdade dos atributos
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Pet pet)) return false;
         return id == pet.id && Objects.equals(nome, pet.nome) && Objects.equals(especie, pet.especie) && Objects.equals(raca, pet.raca) && Objects.equals(cliente, pet.cliente) && Objects.equals(nascimento, pet.nascimento);
     }
 
+    // Gera o código hash do pet com base em seus atributos
     @Override
     public int hashCode() {
         return Objects.hash(id, nome, especie, raca, cliente, nascimento);
     }
 
+    // Retorna uma representação textual formatada dos dados do pet
     @Override
     public String toString() {
         return  "ID do pet: " + id +

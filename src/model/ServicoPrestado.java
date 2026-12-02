@@ -74,17 +74,20 @@ public class ServicoPrestado {
         }
     }
 
+    // Compara este serviço prestado com outro objeto verificando igualdade dos atributos
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof ServicoPrestado that)) return false;
         return id == that.id && Double.compare(valorCobrado, that.valorCobrado) == 0 && Objects.equals(servico, that.servico) && Objects.equals(data, that.data) && Objects.equals(pet, that.pet);
     }
 
+    // Gera o código hash do serviço prestado com base em seus atributos
     @Override
     public int hashCode() {
         return Objects.hash(id, servico, data, valorCobrado, pet);
     }
 
+    // Retorna uma representação textual formatada dos dados do serviço prestado
     @Override
     public String toString() {
         return  "ID do Serviço: " + id +
@@ -94,6 +97,7 @@ public class ServicoPrestado {
                 "\n Pet associado: " + pet;
     }
 
+    // Método auxiliar vazio
     public void set() {
     }
 }

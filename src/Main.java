@@ -9,8 +9,10 @@ import repository.ServicoRepository;
 import service.ServicoPrestadoService;
 import visao.cmd.*;
 
+// Classe principal responsável por inicializar e conectar as camadas do sistema
 public class Main {
 
+    // Inicializa repositórios, serviços, controllers, telas e inicia o menu principal
     public static void main(String[] args) {
 
         // 1. Repositorios e camada service

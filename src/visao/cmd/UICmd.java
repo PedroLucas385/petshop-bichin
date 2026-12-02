@@ -19,6 +19,7 @@ import java.util.Scanner;
             this.menuServicoPrestado = menuServicoPrestado;
         }
 
+        // Exibe o menu principal do sistema e redireciona para os submenus
         public void iniciar() {
             int opcao = -1;
 

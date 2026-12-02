@@ -17,6 +17,7 @@ public class UiCmdCliente {
 
     }
 
+    // Solicita o ID e exibe os dados do cliente encontrado
     private void buscar() {
         System.out.println("=== BUSCAR CLIENTES ===");
         System.out.println("Digite o ID do cliente procurado: ");
@@ -31,6 +32,7 @@ public class UiCmdCliente {
         }
     }
 
+    // Exibe todos os clientes cadastrados no sistema
     private void listar() {
         System.out.println("=== LISTA DE CLIENTES ===");
         ArrayList<Cliente> lista = this.controller.listar();
@@ -43,6 +45,7 @@ public class UiCmdCliente {
         }
     }
 
+    // Exibe o menu de gerenciamento de clientes e processa a opção escolhida
     public void iniciar() {
         int opcao = -1;
 
@@ -76,6 +79,7 @@ public class UiCmdCliente {
             }
         } while (opcao != 0);
     }
+        // Solicita o ID e atualiza nome e telefone de um cliente existente
         private void alterar() {
             System.out.println("=== CLIENTES A ALTERAR ===");
             System.out.println("Digite o ID do cliente a ser alterado: ");
@@ -89,12 +93,19 @@ public class UiCmdCliente {
 
                 System.out.println("Digite o novo nome: ");
                 String novoNome = teclado.nextLine();
-
-                System.out.println("Digite o novo telefone: ");
-                String novoTelefone = teclado.nextLine();
-
                 cliente.setNome(novoNome);
-                cliente.setTelefone(novoTelefone);
+
+                boolean telefoneValido = false;
+                while (!telefoneValido) {
+                    try {
+                        System.out.println("Digite o novo telefone: ");
+                        String novoTelefone = teclado.nextLine();
+                        cliente.setTelefone(novoTelefone);
+                        telefoneValido = true;
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Erro: " + e.getMessage());
+                    }
+                }
 
             } else {
                 System.out.println("Cliente não encontrado!");
@@ -102,6 +113,7 @@ public class UiCmdCliente {
 
         }
 
+    // Solicita o ID e remove o cliente correspondente
     private void apagar() {
         System.out.println("=== APAGAR CLIENTE ===");
         System.out.println("Digite o ID do cliente a ser removido");

@@ -12,14 +12,17 @@ public class ClienteRepository {
         this.clientes = new ArrayList<>();
     }
 
+    // Adiciona um cliente à lista em memória
     public void adicionar(Cliente cliente) {
         clientes.add(cliente);
     }
 
+    // Retorna todos os clientes cadastrados em memória
     public ArrayList<Cliente> listar() {
         return this.clientes;
     }
 
+    // Busca e retorna um cliente pelo seu ID
     public Cliente buscarPorId(int id) {
         for (Cliente c : this.clientes) {
             if (c.getId() == id) {
@@ -29,6 +32,7 @@ public class ClienteRepository {
         return null;
     }
 
+    // Remove um cliente da lista pelo seu ID
     public boolean remover(int id) {
         for (Cliente c : this.clientes) {
             if (c.getId() == id) {

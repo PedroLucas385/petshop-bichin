@@ -16,6 +16,7 @@ public class UiCmdServico {
         this.controller = controller;
     }
 
+    // Exibe o menu de gerenciamento de serviços e processa a opção escolhida
     public void iniciar() {
         int opcao = -1;
 
@@ -55,6 +56,7 @@ public class UiCmdServico {
         } while (opcao != 0);
     }
 
+    // Lê os dados do serviço pelo console e solicita o cadastro ao controller
     private void adicionar() {
         System.out.println("=== ADIÇÃO DE SERVIÇOS ===");
 
@@ -89,6 +91,7 @@ public class UiCmdServico {
         this.controller.adicionar(id, descricao, valor, responsavel, valorTerceirizado);
     }
 
+    // Exibe todos os serviços cadastrados no sistema
     private void listar() {
         System.out.println("=== LISTA DE SERVIÇOS ===");
         ArrayList<Servico> lista = this.controller.listar();
@@ -101,6 +104,7 @@ public class UiCmdServico {
         }
     }
 
+    // Solicita o ID e atualiza descrição e valor de um serviço existente
     private void alterar() {
         System.out.println("=== SERVIÇOS A ALTERAR ===");
         System.out.println("Digite o ID do serviço a ser alterado: ");
@@ -127,6 +131,7 @@ public class UiCmdServico {
         }
     }
 
+    // Solicita o ID e exibe os dados do serviço encontrado
     private void buscar() {
         System.out.println("=== BUSCAR SERVIÇOS ===");
         System.out.println("Digite o ID do serviço procurado: ");
@@ -141,6 +146,7 @@ public class UiCmdServico {
         }
     }
 
+    // Solicita o ID e remove o serviço correspondente
     private void apagar() {
         System.out.println("=== REMOVER SERVIÇO ===");
         System.out.println("Digite o ID do serviço a ser removido");

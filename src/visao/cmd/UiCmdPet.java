@@ -8,6 +8,7 @@ import model.Especie;
 import model.Pet;
 
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -24,6 +25,7 @@ public class UiCmdPet {
         this.controllerCliente = controllerCliente;
     }
 
+    // Exibe o menu de gerenciamento de pets e processa a opção escolhida
     public void iniciar(){
         int opcao = -1;
 
@@ -63,6 +65,7 @@ public class UiCmdPet {
 
     }
 
+    // Lê os dados do pet pelo console e solicita o cadastro ao controller
     private void adicionar() {
         System.out.println("=== ADIÇÃO DE PETS ===");
 
@@ -78,19 +81,35 @@ public class UiCmdPet {
         System.out.println("Digite a raça: ");
         String raca = teclado.nextLine();
 
-        System.out.println("Digite a data de nascimento: ");
-        String dataStr = teclado.nextLine();
-        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        LocalDate nascimento = LocalDate.parse(dataStr, formato);
-        teclado.nextLine();
+        LocalDate nascimento = lerData("Digite a data de nascimento (dd/MM/yyyy): ");
 
         System.out.println("Digite o ID de seu dono: ");
         int idDono = teclado.nextInt();
         teclado.nextLine();
 
+        Cliente dono = this.controllerCliente.buscar(idDono);
+        if (dono == null) {
+            System.out.println("Cliente não encontrado. Cadastre o novo cliente:");
+            System.out.println("Digite o nome do cliente: ");
+            String nomeCliente = teclado.nextLine();
+
+            boolean clienteCriado = false;
+            while (!clienteCriado) {
+                try {
+                    System.out.println("Digite o telefone do cliente: ");
+                    String telefoneCliente = teclado.nextLine();
+                    this.controllerCliente.adicionar(idDono, nomeCliente, telefoneCliente);
+                    clienteCriado = true;
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Erro: " + e.getMessage());
+                }
+            }
+        }
+
         this.controller.adicionar(id, nome, especie, raca, nascimento, idDono);
     }
 
+    // Exibe todos os pets cadastrados no sistema
     private void listar() {
         System.out.println("=== LISTA DE PETS ===");
         ArrayList<Pet> lista = this.controller.listar();
@@ -103,6 +122,7 @@ public class UiCmdPet {
         }
     }
 
+    // Solicita o ID e atualiza os dados de um pet existente
     private void alterar() {
         System.out.println("=== PETS A ALTERAR ===");
         System.out.println("Digite o ID do pet a ser alterado: ");
@@ -122,10 +142,7 @@ public class UiCmdPet {
             System.out.println("Digite a nova raça: ");
             String novaRaca = teclado.nextLine();
 
-            System.out.println("Digite a nova data de nascimento: ");
-            String dataStr = teclado.nextLine();
-            DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-            LocalDate novaData = LocalDate.parse(dataStr, formato);
+            LocalDate novaData = lerData("Digite a nova data de nascimento (dd/MM/yyyy): ");
 
             System.out.println("Digite o novo ID do dono: ");
             int novoIdDono = teclado.nextInt();
@@ -142,6 +159,7 @@ public class UiCmdPet {
 
     }
 
+    // Solicita o ID e exibe os dados do pet encontrado
     private void buscar() {
     System.out.println("=== BUSCAR PETS ===");
         System.out.println("Digite o ID do pet procurado: ");
@@ -156,6 +174,7 @@ public class UiCmdPet {
         }
     }
 
+    // Solicita o ID e remove o pet correspondente
     private void remover() {
         System.out.println("=== REMOVER PET ===");
         System.out.println("Digite o ID do pet a ser removido");
@@ -187,5 +206,21 @@ public class UiCmdPet {
             }
         }
         return especie;
+    }
+
+    // Lê e valida uma data no formato dd/MM/yyyy repetindo em caso de erro
+    private LocalDate lerData(String mensagem) {
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        LocalDate data = null;
+        while (data == null) {
+            try {
+                System.out.println(mensagem);
+                String dataStr = teclado.nextLine();
+                data = LocalDate.parse(dataStr, formato);
+            } catch (DateTimeParseException e) {
+                System.out.println("Data inválida! Use o formato dd/MM/yyyy.");
+            }
+        }
+        return data;
     }
 }

@@ -15,6 +15,7 @@ public class ServicoRepository {
         this.servicos = new ArrayList<>();
     }
 
+    // Busca e retorna um serviço pelo seu ID
     public Servico buscarPorId(int id) {
         for (Servico s : this.servicos) {
             if (s.getId() == id) {
@@ -24,14 +25,17 @@ public class ServicoRepository {
         return null;
     }
 
+    // Retorna todos os serviços cadastrados em memória
     public ArrayList<Servico> listar() {
         return this.servicos;
     }
 
+    // Adiciona um serviço à lista em memória
     public void adicionar(Servico servico) {
         servicos.add(servico);
     }
 
+    // Remove um serviço da lista pelo seu ID
     public boolean remover(int id) {
         for (Servico s : this.servicos) {
             if (s.getId() == id) {

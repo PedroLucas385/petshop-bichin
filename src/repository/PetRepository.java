@@ -13,6 +13,7 @@ public class PetRepository {
         this.pets = new ArrayList<>();
     }
 
+    // Remove um pet da lista pelo seu ID
     public boolean remover(int id) {
         for (Pet p : this.pets) {
             if (p.getId() == id){
@@ -23,10 +24,12 @@ public class PetRepository {
         return false;
     }
 
+    // Retorna todos os pets cadastrados em memória
     public ArrayList<Pet> listar(){
         return this.pets;
     }
 
+    // Adiciona um pet à lista em memória
     public void adicionar(Pet p) {
         pets.add(p);
     }
@@ -63,6 +66,7 @@ public class PetRepository {
         }
     }
 
+    // Busca e retorna um pet pelo seu ID
     public Pet buscarPorId(int id) {
         for (Pet p : this.pets) {
             if (p.getId() == id) {

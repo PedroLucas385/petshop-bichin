@@ -18,6 +18,7 @@ public class ServicoPrestadoRepository {
         servicoPrestado = new ArrayList<>();
     }
 
+    // Retorna todos os serviços prestados cadastrados em memória
     public ArrayList<ServicoPrestado> listar() {
         return  this.servicoPrestado;
     }
@@ -66,6 +67,7 @@ public class ServicoPrestadoRepository {
         return periodo;
     }
 
+    // Remove um serviço prestado da lista pelo seu ID
     public boolean remover(int id) {
         for (ServicoPrestado sp : this.servicoPrestado) {
             if (sp.getId() == id) {
@@ -90,6 +92,7 @@ public class ServicoPrestadoRepository {
         return pets;
     }
 
+    // Busca e retorna um serviço prestado pelo seu ID
     public ServicoPrestado buscarPorId(int id){
         for(ServicoPrestado sp : this.servicoPrestado){
             if(sp.getId() == id) {
@@ -124,10 +127,12 @@ public class ServicoPrestadoRepository {
         return maior;
     }
 
+    // Adiciona um serviço prestado à lista em memória
     public void adicionar(ServicoPrestado sp) {
         servicoPrestado.add(sp);
     }
 
+    // Atualiza os dados de um serviço prestado existente pelo seu ID
     public boolean alterar(int id, ServicoPrestado Novosp) {
         for (ServicoPrestado sp : this.servicoPrestado) {
             if (sp.getId() == id) {
