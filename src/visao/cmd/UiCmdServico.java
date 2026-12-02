@@ -69,7 +69,24 @@ public class UiCmdServico {
         double valor = teclado.nextDouble();
         teclado.nextLine();
 
-        this.controller.adicionar(id, descricao, valor);
+        System.out.println("Qual o tipo do serviço? \n" +
+                            "1- Serviço Interno" +
+                            "2- Serviço Externo");
+        int tipo = teclado.nextInt();
+        String responsavel = null;
+
+        double valorTerceirizado = 0;
+
+        if (tipo == 1) {
+            teclado.nextLine();
+            System.out.println("CRMV do responsável pelo serviço: ");
+            responsavel = teclado.nextLine();
+        }
+        else {
+            System.out.println("Valor do serviço terceirizado: ");
+            valorTerceirizado = teclado.nextDouble();
+        }
+        this.controller.adicionar(id, descricao, valor, responsavel, valorTerceirizado);
     }
 
     private void listar() {

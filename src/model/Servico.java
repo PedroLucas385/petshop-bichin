@@ -3,7 +3,7 @@ package model;
 
 import java.util.Objects;
 
-public class Servico {
+public abstract class Servico {
     private String descricao;
     private int id;
     private double valor;
@@ -57,6 +57,9 @@ public class Servico {
                 "Descrição do serviço: " + descricao + "\n" +
                 "Valor do serviço: " + valor + "\n";
     }
+
+    public abstract double valorFinalDoServico();
+
 }
 
 

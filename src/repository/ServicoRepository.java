@@ -1,6 +1,10 @@
+// Responsável pelo armazenamento e operações de persistência em memória dos serviços
+
 package repository;
 
 import model.Servico;
+import model.ServicoExterno;
+import model.ServicoInterno;
 
 import java.util.ArrayList;
 
@@ -50,8 +54,17 @@ public class ServicoRepository {
                 int id = Integer.parseInt(partes[0].trim());
                 String descricao = partes[1].trim();
                 double valor = Double.parseDouble(partes[2].trim());
+                String tipo = partes[3].trim();
 
-                Servico servico = new Servico(id, descricao, valor);
+                Servico servico;
+                if (tipo.equalsIgnoreCase("INTERNO")) {
+                    String crmv = partes[4].trim();
+                    servico = new ServicoInterno(id, descricao, valor, crmv);
+                } else {
+                    double valorTerceirizado = Double.parseDouble(partes[4].trim());
+                    servico = new ServicoExterno(id, descricao, valor, valorTerceirizado);
+                }
+
                 this.adicionar(servico);
             }
         } catch (Exception e) {

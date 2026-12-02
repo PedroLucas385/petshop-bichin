@@ -170,7 +170,7 @@ public class UiCmdPet {
             System.out.println("Pet não foi possível de ser removido(ID ausente)");
         }
     }
-
+    // Classe responsável por ler as espécies do enum, realizando a conversão pra caixa alta
     private Especie letEspecie() {
         Especie especie = null;
         while (especie == null) {
